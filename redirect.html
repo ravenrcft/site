@@ -24,7 +24,7 @@
   <script src="assets/js/bootstrap.js" defer></script>
   <script src="assets/js/lightbox.js" defer></script>
   <script src="assets/js/scripts.js" defer></script>
-  <script type="text/javascript">
+  <!--<script type="text/javascript">
     function startTimer(duration, display) {
     var timer = duration,
             minutes, seconds;
@@ -50,7 +50,35 @@
             display = document.querySelector('#time');
         startTimer(tenSeconds, display);
     };
-  </script>
+  </script> -->
+  <script>
+  const FORM_URL = "https://forms.gle/1EyNG8Fe8pPRSHdq5";
+
+  function redirect() {
+    // If the full-window redirect is blocked, redirect inside the frame
+    setTimeout(() => { window.location.href = FORM_URL; }, 1500);
+    window.top.location.href = FORM_URL;
+  }
+
+  window.onload = function () {
+    const display = document.querySelector('#time');
+    let timer = 10; // seconds until redirect
+
+    const show = () => {
+      display.textContent = "00:" + String(timer).padStart(2, "0");
+    };
+    show();
+
+    const id = setInterval(() => {
+      timer--;
+      show();
+      if (timer <= 0) {
+        clearInterval(id);
+        redirect();
+      }
+    }, 1000);
+  };
+</script>
 </head>
 
 <body>
@@ -89,7 +117,7 @@
         I don't have a database. <br>
         So, all form inputs are done on google forms.<br>
         You'll be redirected in... <strong><span id="time"></span></strong><br>
-        <a href="https://forms.gle/1EyNG8Fe8pPRSHdq5/">Click to goto the google forms</a>
+        <a href="https://forms.gle/1EyNG8Fe8pPRSHdq5/" target="_blank" rel="noopener">Click to goto the google forms</a>
         <hr>
         <span onclick="history.back()" class="btn btn-sm btn-outline-light mb-3">Click here to go back!</span>
       </p>
